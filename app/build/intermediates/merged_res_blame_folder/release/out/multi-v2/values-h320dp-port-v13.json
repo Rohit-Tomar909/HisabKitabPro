@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.mathwalapanga.app-mergeReleaseResources-63:/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+            "map": [
+                {
+                    "source": "/home/ubuntu/.gradle/caches/8.14.2/transforms/3225fb806bb00ccfc8e431e36ad3f632/transformed/material-1.11.0/res/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "63",
+                        "endOffsets": "114"
+                    }
+                }
+            ]
+        }
+    ]
+}

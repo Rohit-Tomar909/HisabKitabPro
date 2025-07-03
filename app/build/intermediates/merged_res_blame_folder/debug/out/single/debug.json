@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.mathwalapanga.app-merged_res-70:/xml_data_extraction_rules.xml.flat",
+        "source": "com.mathwalapanga.app-main-72:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.mathwalapanga.app-merged_res-70:/xml_backup_rules.xml.flat",
+        "source": "com.mathwalapanga.app-main-72:/xml/backup_rules.xml"
+    }
+]
