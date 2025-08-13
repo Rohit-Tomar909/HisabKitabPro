@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lekha Jokha Pro</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="customers">Customers</string>
+    <string name="transactions">Transactions</string>
+    <string name="inventory">Inventory</string>
+    <string name="bills">Bills</string>
+    <string name="reports">Reports</string>
+    
+    <!-- Customer management -->
+    <string name="add_customer">Add Customer</string>
+    <string name="import_from_contacts">Import from Contacts</string>
+    <string name="search_customers">Search customers...</string>
+    <string name="customer_name">Customer Name</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="email">Email</string>
+    <string name="address">Address</string>
+    <string name="gst_number">GST Number</string>
+    
+    <!-- Transaction management -->
+    <string name="add_transaction">Add Transaction</string>
+    <string name="credit">Credit</string>
+    <string name="debit">Debit</string>
+    <string name="amount">Amount</string>
+    <string name="description">Description</string>
+    <string name="payment_method">Payment Method</string>
+    
+    <!-- Inventory management -->
+    <string name="add_item">Add Item</string>
+    <string name="scan_barcode">Scan Barcode</string>
+    <string name="item_name">Item Name</string>
+    <string name="barcode">Barcode</string>
+    <string name="unit_price">Unit Price</string>
+    <string name="quantity">Quantity</string>
+    <string name="gst_rate">GST Rate</string>
+    
+    <!-- Billing -->
+    <string name="create_bill">Create Bill</string>
+    <string name="bill_number">Bill Number</string>
+    <string name="bill_date">Bill Date</string>
+    <string name="due_date">Due Date</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="gst_amount">GST Amount</string>
+    
+    <!-- Reports -->
+    <string name="generate_report">Generate Report</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="gst_report">GST Report</string>
+    <string name="sales_report">Sales Report</string>
+    
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="search">Search</string>
+    <string name="filter">Filter</string>
+    <string name="date">Date</string>
+    <string name="notes">Notes</string>
+</resources>
