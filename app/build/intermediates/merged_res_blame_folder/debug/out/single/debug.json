@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "/home/ubuntu/.gradle/daemon/8.2/com.mathwalapanga.app-merged_res-60:/xml_data_extraction_rules.xml.flat",
+        "source": "/home/ubuntu/.gradle/daemon/8.2/com.mathwalapanga.app-main-62:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/home/ubuntu/.gradle/daemon/8.2/com.mathwalapanga.app-merged_res-60:/xml_backup_rules.xml.flat",
+        "source": "/home/ubuntu/.gradle/daemon/8.2/com.mathwalapanga.app-main-62:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.mathwalapanga.app-merged_res-60:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.mathwalapanga.app-main-62:/mipmap-hdpi/ic_launcher.png"
+    }
+]
