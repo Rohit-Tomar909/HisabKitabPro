@@ -1,6 +1,6 @@
 from growwapi import GrowwAPI
 
-def place_order(client: GrowwAPI, symbol: str, quantity: int, price: float, transaction_type: str):
+def place_order(client: GrowwAPI, symbol: str, quantity: int, transaction_type: str, order_type: str = 'MARKET', price: float = 0):
     """
     Places a new order.
 
@@ -8,28 +8,28 @@ def place_order(client: GrowwAPI, symbol: str, quantity: int, price: float, tran
         client: The authenticated GrowwAPI client.
         symbol: The trading symbol of the stock.
         quantity: The number of shares to trade.
-        price: The price per share.
         transaction_type: 'BUY' or 'SELL'.
+        order_type: 'MARKET' or 'LIMIT'. Defaults to 'MARKET'.
+        price: The price per share. Required for LIMIT orders.
     """
     try:
-        # Note: The Groww API might have different names for these parameters.
-        # This is based on the example in their documentation.
-        # We might need to adjust this based on the actual API.
-        order_response = client.place_order(
-            trading_symbol=symbol,
-            quantity=quantity,
-            validity=client.VALIDITY_DAY,
-            exchange=client.EXCHANGE_NSE,
-            segment=client.SEGMENT_CASH,
-            product=client.PRODUCT_CNC,
-            order_type=client.ORDER_TYPE_LIMIT,
-            transaction_type=transaction_type,
-            price=price
-        )
-        print("Order placed successfully:", order_response)
+        order_params = {
+            'trading_symbol': symbol,
+            'quantity': quantity,
+            'validity': client.VALIDITY_DAY,
+            'exchange': client.EXCHANGE_NSE,
+            'segment': client.SEGMENT_CASH,
+            'product': client.PRODUCT_INTRADAY, # Using INTRADAY product type for the bot
+            'order_type': getattr(client, f"ORDER_TYPE_{order_type.upper()}"),
+            'transaction_type': getattr(client, f"TRANSACTION_TYPE_{transaction_type.upper()}")
+        }
+        if order_type.upper() == 'LIMIT':
+            order_params['price'] = price
+
+        order_response = client.place_order(**order_params)
         return order_response
-    except Exception as e:
-        print(f"An error occurred while placing the order: {e}")
+    except Exception:
+        # In a real app, you might want to log this exception
         return None
 
 def modify_order(client: GrowwAPI, order_id: str, quantity: int, price: float):
@@ -48,10 +48,9 @@ def modify_order(client: GrowwAPI, order_id: str, quantity: int, price: float):
             quantity=quantity,
             price=price
         )
-        print("Order modified successfully:", modify_response)
         return modify_response
-    except Exception as e:
-        print(f"An error occurred while modifying the order: {e}")
+    except Exception:
+        # In a real app, you might want to log this exception
         return None
 
 def cancel_order(client: GrowwAPI, order_id: str):
@@ -64,8 +63,7 @@ def cancel_order(client: GrowwAPI, order_id: str):
     """
     try:
         cancel_response = client.cancel_order(order_id=order_id)
-        print("Order cancelled successfully:", cancel_response)
         return cancel_response
-    except Exception as e:
-        print(f"An error occurred while cancelling the order: {e}")
+    except Exception:
+        # In a real app, you might want to log this exception
         return None

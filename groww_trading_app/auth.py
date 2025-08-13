@@ -17,8 +17,7 @@ def login(api_key: str, api_secret: str) -> GrowwAPI:
         totp = totp_gen.now()
         access_token = GrowwAPI.get_access_token(api_key, totp)
         groww = GrowwAPI(access_token)
-        print("Successfully logged in to Groww.")
         return groww
-    except Exception as e:
-        print(f"An error occurred during authentication: {e}")
+    except Exception:
+        # In a real app, you might want to log this exception
         return None
