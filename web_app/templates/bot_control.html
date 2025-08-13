@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mt-5">AI Bot Control Panel</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card mt-4">
+  <div class="card-header">
+    Bot Status
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">Current Status:
+      {% if bot_running %}
+        <span class="badge badge-success">Running</span>
+      {% else %}
+        <span class="badge badge-danger">Stopped</span>
+      {% endif %}
+    </h5>
+
+    {% if not bot_running %}
+      <p class="card-text">Enter your credentials to start the bot. These will only be used to start the bot process and will not be stored.</p>
+      <form action="{{ url_for('start_bot') }}" method="post">
+        <div class="form-group">
+          <label for="api_key">API Key</label>
+          <input type="text" class="form-control" id="api_key" name="api_key" required>
+        </div>
+        <div class="form-group">
+          <label for="api_secret">API Secret</label>
+          <input type="password" class="form-control" id="api_secret" name="api_secret" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Start Bot</button>
+      </form>
+    {% else %}
+      <form action="{{ url_for('stop_bot') }}" method="post">
+        <button type="submit" class="btn btn-danger">Stop Bot</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    Bot Activity Logs
+    <a href="{{ url_for('bot_control') }}" class="btn btn-sm btn-secondary">Refresh Logs</a>
+  </div>
+  <div class="card-body">
+    <pre style="height: 400px; overflow-y: scroll; background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 10px;"><code>{{ logs }}</code></pre>
+  </div>
+</div>
+{% endblock %}
